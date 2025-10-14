@@ -1,0 +1,68 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  schemaOrg?: any;
+}
+const {
+  title = 'Investigaciones Profesionales — Agencia de Investigación Privada',
+  description = 'Especialistas en investigaciones de bienes, personas y vehículos. Respuestas confiables con absoluta confidencialidad y atención 24/7.',
+  ogImage = '/favicon.svg',
+  schemaOrg
+} = Astro.props as Props;
+import '../styles/global.css';
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.pathname;
+---
+
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- PWA / Icons -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0E2A66" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_ES" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Tipografías auto-hospedadas (coloca los .woff2 en /public/fonts) -->
+    <!-- Preload opcional: descomenta cuando subas los archivos reales para evitar 404 en preload -->
+    <!-- <link rel="preload" href="/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin> -->
+    <!-- <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin> -->
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+
+    {schemaOrg && (
+      <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+    )}
+
+    <!-- Hook de analítica ligera (Plausible o Umami). Descomenta una opción. -->
+    {false && (
+      <script defer data-domain="tu-dominio.com" src="https://plausible.io/js/script.js"></script>
+    )}
+    {false && (
+      <script async defer data-website-id="TU-UMAMI-ID" src="https://analytics.umami.is/script.js"></script>
+    )}
+  </head>
+  <body class="bg-white text-slate-800 antialiased [--container:theme(spacing.7)]">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:m-4 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:shadow-lg">Saltar al contenido</a>
+    <slot />
+  </body>
+</html>

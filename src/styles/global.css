@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Tailwind v4: define custom theme tokens */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+
+  /* Paleta basada en las imágenes: azul profesional + acento amarillo + éxito verde */
+  --color-primary-50: #eef3ff;
+  --color-primary-100: #dce8ff;
+  --color-primary-200: #b8d0ff;
+  --color-primary-300: #8db3ff;
+  --color-primary-400: #5a8cff;
+  --color-primary-500: #2f66f0;
+  --color-primary-600: #0E2A66; /* navy dominante */
+  --color-primary-700: #0b2254;
+  --color-primary-800: #071a42;
+  --color-primary-900: #061639;
+
+  --color-accent-400: #f6d36a;
+  --color-accent-500: #F5C223; /* amarillo de títulos */
+  --color-success-600: #25D366; /* WhatsApp brand green */
+
+  --shadow-soft: 0 6px 20px rgba(2, 6, 23, 0.08);
+  --radius-card: 0.875rem; /* ~14px */
+}
+
+/* Base resets + font smoothing */
+@layer base {
+  html { font-family: var(--font-sans); }
+  :focus-visible { outline: 2px solid #5a8cff; outline-offset: 2px; }
+}
+
+/* Utilities auxiliares */
+@layer utilities {
+  .card { @apply rounded-xl bg-white shadow-sm ring-1 ring-slate-200; box-shadow: var(--shadow-soft); }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary-600 px-4 py-2 text-white shadow-sm hover:shadow-md transition-shadow focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-400; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-md bg-slate-900 px-4 py-2 text-white/90 hover:text-white shadow-sm hover:shadow-md transition-shadow focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-400; }
+  .btn-success { @apply inline-flex items-center justify-center gap-2 rounded-md bg-success-600 px-4 py-2 text-white shadow-sm hover:shadow-md transition-shadow focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-success-600; }
+  .btn-white { @apply inline-flex items-center justify-center gap-2 rounded-md bg-white px-4 py-2 text-slate-900 shadow-sm hover:shadow-md transition-shadow focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-300; }
+  .glass-dark { @apply rounded-xl bg-primary-900/30 ring-1 ring-white/15 backdrop-blur px-4 py-3; }
+}

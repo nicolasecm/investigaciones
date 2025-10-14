@@ -1,0 +1,12 @@
+{
+  "name": "Investigaciones Profesionales",
+  "short_name": "Investiga Pro",
+  "description": "Agencia de investigación privada: bienes, personas y vehículos.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0E2A66",
+  "theme_color": "#0E2A66",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

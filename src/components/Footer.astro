@@ -1,0 +1,45 @@
+---
+const whatsapp = 'https://wa.me/593999999999?text=Quiero%20una%20consulta%20gratuita';
+---
+<footer class="bg-primary-900 text-white" aria-labelledby="footer-heading">
+  <h2 id="footer-heading" class="sr-only">Pie de página</h2>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid gap-8 md:grid-cols-3">
+      <div>
+        <h3 class="text-lg font-semibold">Contacto Directo</h3>
+        <ul class="mt-4 space-y-2 text-white/85">
+          <li class="flex items-center gap-3">📞 +593 99 999 9999</li>
+          <li class="flex items-center gap-3">📍 Quito, Ecuador</li>
+          <li class="flex items-center gap-3">🕒 Disponible 24/7</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold">Nuestros Servicios</h3>
+        <ul class="mt-4 grid grid-cols-1 gap-2 text-white/85">
+          <li><a class="hover:underline" href="#servicios">Investigación de Bienes</a></li>
+          <li><a class="hover:underline" href="#servicios">Investigaciones Personales</a></li>
+          <li><a class="hover:underline" href="#servicios">Investigación de Vehículos</a></li>
+          <li><a class="hover:underline" href="#servicios">Consultoría Legal</a></li>
+          <li><a class="hover:underline" href="#servicios">Verificación de Antecedentes</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col items-start md:items-end">
+        <h3 class="text-lg font-semibold">¿Necesitas Ayuda?</h3>
+        <p class="mt-4 max-w-sm text-white/85">No esperes más. Obtén respuestas profesionales a tus dudas con total confidencialidad.</p>
+        <a href={whatsapp} class="btn-success mt-4" aria-label="Consulta gratuita">Consulta Gratuita</a>
+    </div>
+
+    <hr class="mt-10 border-white/20" />
+
+    <div class="mt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-white/70 text-sm">
+      <p>© 2025 Investigaciones Profesionales. Todos los derechos reservados.</p>
+      <nav class="flex items-center gap-4" aria-label="Legal">
+        <a href="#" class="hover:text-white">Política de Privacidad</a>
+        <a href="#" class="hover:text-white">Términos de Servicio</a>
+        <a href="#" class="hover:text-white">Confidencialidad</a>
+      </nav>
+    </div>
+  </div>
+</footer>
