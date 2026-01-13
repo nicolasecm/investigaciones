@@ -4,38 +4,164 @@
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
 
-  /* Paleta basada en las imágenes: azul profesional + acento amarillo + éxito verde */
+  /* Paleta moderna: azul profundo + acento dorado + verde éxito */
   --color-primary-50: #eef3ff;
   --color-primary-100: #dce8ff;
   --color-primary-200: #b8d0ff;
   --color-primary-300: #8db3ff;
   --color-primary-400: #5a8cff;
   --color-primary-500: #2f66f0;
-  --color-primary-600: #0E2A66; /* navy dominante */
+  --color-primary-600: #0E2A66;
   --color-primary-700: #0b2254;
   --color-primary-800: #071a42;
   --color-primary-900: #061639;
 
   --color-accent-400: #f6d36a;
-  --color-accent-500: #F5C223; /* amarillo de títulos */
-  --color-success-600: #25D366; /* WhatsApp brand green */
+  --color-accent-500: #F5C223;
+  --color-success-600: #25D366;
 
   --shadow-soft: 0 6px 20px rgba(2, 6, 23, 0.08);
-  --radius-card: 0.875rem; /* ~14px */
+  --shadow-glow: 0 0 40px rgba(47, 102, 240, 0.15);
+  --radius-card: 0.875rem;
 }
 
 /* Base resets + font smoothing */
 @layer base {
-  html { font-family: var(--font-sans); }
+  html { 
+    font-family: var(--font-sans); 
+    scroll-behavior: smooth;
+  }
   :focus-visible { outline: 2px solid #5a8cff; outline-offset: 2px; }
+  
+  /* Scroll-driven animations support */
+  @supports (animation-timeline: scroll()) {
+    .scroll-fade-in {
+      animation: fadeInUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    .scroll-scale-in {
+      animation: scaleIn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    .scroll-slide-left {
+      animation: slideLeft linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    .scroll-slide-right {
+      animation: slideRight linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+
+/* Keyframes for scroll animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(60px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-80px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(80px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(245, 194, 35, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(245, 194, 35, 0.6); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 /* Utilities auxiliares */
 @layer utilities {
-  .card { @apply rounded-xl bg-white shadow-sm ring-1 ring-slate-200; box-shadow: var(--shadow-soft); }
-  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary-600 px-4 py-2 text-white shadow-sm hover:shadow-md transition-shadow focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-400; }
-  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-md bg-slate-900 px-4 py-2 text-white/90 hover:text-white shadow-sm hover:shadow-md transition-shadow focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-400; }
-  .btn-success { @apply inline-flex items-center justify-center gap-2 rounded-md bg-success-600 px-4 py-2 text-white shadow-sm hover:shadow-md transition-shadow focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-success-600; }
-  .btn-white { @apply inline-flex items-center justify-center gap-2 rounded-md bg-white px-4 py-2 text-slate-900 shadow-sm hover:shadow-md transition-shadow focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-300; }
-  .glass-dark { @apply rounded-xl bg-primary-900/30 ring-1 ring-white/15 backdrop-blur px-4 py-3; }
+  .card { 
+    @apply rounded-2xl bg-white shadow-lg ring-1 ring-slate-100; 
+    box-shadow: var(--shadow-soft); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(2, 6, 23, 0.12);
+  }
+  .btn-primary { 
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 py-3 text-white font-semibold shadow-lg transition-all duration-300;
+  }
+  .btn-primary:hover {
+    @apply bg-primary-700 shadow-xl;
+    transform: translateY(-2px);
+  }
+  .btn-secondary { 
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-white/90 font-semibold shadow-lg transition-all duration-300;
+  }
+  .btn-secondary:hover {
+    @apply text-white shadow-xl;
+    transform: translateY(-2px);
+  }
+  .btn-success { 
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-success-600 px-6 py-3 text-white font-semibold shadow-lg transition-all duration-300;
+  }
+  .btn-success:hover {
+    @apply shadow-xl;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+  }
+  .btn-white { 
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-slate-900 font-semibold shadow-lg transition-all duration-300;
+  }
+  .btn-white:hover {
+    @apply shadow-xl;
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/30 bg-transparent px-6 py-3 text-white font-semibold transition-all duration-300;
+  }
+  .btn-outline:hover {
+    @apply bg-white/10 border-white/50;
+  }
+  .glass-dark { 
+    @apply rounded-2xl bg-white/5 ring-1 ring-white/10 backdrop-blur-xl px-6 py-4; 
+  }
+  .glass-light {
+    @apply rounded-2xl bg-white/80 ring-1 ring-white/50 backdrop-blur-xl shadow-lg;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent-400 via-accent-500 to-accent-400 bg-clip-text text-transparent;
+    background-size: 200% auto;
+    animation: gradient-shift 3s ease infinite;
+  }
+  .floating {
+    animation: float 6s ease-in-out infinite;
+  }
+  .glow-accent {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  .section-padding {
+    @apply py-20 sm:py-28 lg:py-32;
+  }
+  .container-custom {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
 }
